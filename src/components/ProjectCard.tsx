@@ -90,6 +90,37 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featuredHighl
               ))}
             </ul>
           </div>
+
+          {project.trainingVideos && (
+            <details className="mt-5 border-t border-slate-100 pt-4">
+              <summary className="cursor-pointer text-sm font-semibold text-[#10243A] hover:text-[#087F8C]">
+                Training videos
+              </summary>
+              <div className="mt-3 space-y-4">
+                {project.trainingVideos.clips.map((clip) => (
+                  <figure key={clip.url} className="space-y-1.5">
+                    <figcaption className="text-xs font-semibold text-[#10243A]">
+                      {clip.title}
+                    </figcaption>
+                    <video
+                      aria-label={clip.title}
+                      className="aspect-video w-full rounded-md bg-[#10243A]"
+                      controls
+                      playsInline
+                      preload="none"
+                      src={clip.url}
+                    />
+                  </figure>
+                ))}
+                <a
+                  href={project.trainingVideos.transcriptUrl}
+                  className="text-xs font-semibold text-[#087F8C] underline underline-offset-2"
+                >
+                  Video transcripts and downloads
+                </a>
+              </div>
+            </details>
+          )}
         </div>
       </div>
 
@@ -103,6 +134,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featuredHighl
             <span>Explore CRIT Toolkit</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
+        ) : project.githubUrl ? (
+          <a
+            href={project.githubUrl}
+            className="flex-1 py-2.5 px-4 text-xs font-semibold text-white bg-[#087F8C] hover:bg-[#10243A] rounded-lg transition-colors flex items-center justify-center gap-1.5"
+          >
+            <span>Open Toolkit on GitHub</span>
+            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         ) : (
           <Link
             to={`/projects`}
@@ -113,7 +152,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featuredHighl
           </Link>
         )}
 
-        {project.githubUrl && (
+        {project.id === 'crit-toolkit' && project.githubUrl && (
           <a
             href={project.githubUrl}
             target="_blank"
