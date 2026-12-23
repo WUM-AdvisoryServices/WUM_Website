@@ -19,6 +19,10 @@ export interface Project {
   outcomes: string[];
   githubUrl?: string;
   toolkitUrl?: string;
+  trainingVideos?: {
+    transcriptUrl: string;
+    clips: { title: string; url: string }[];
+  };
   relatedResources: { title: string; link: string; type: string }[];
 }
 
@@ -104,6 +108,20 @@ export const projectsData: Project[] = [
       'Pilot curricular guide for "Outdoor Living Classrooms" formulated and peer-reviewed',
       'Detailed site planning template for low-cost native tree plantation and water catchment'
     ],
+    githubUrl: 'https://github.com/WUM-AdvisoryServices/Green-Learning-Spaces-Eco-Classroom-Toolkit',
+    trainingVideos: {
+      transcriptUrl: 'https://github.com/WUM-AdvisoryServices/Green-Learning-Spaces-Eco-Classroom-Toolkit/blob/main/Videos/README.md',
+      clips: [
+        {
+          title: 'Outdoor science in the schoolyard',
+          url: 'https://raw.githubusercontent.com/WUM-AdvisoryServices/Green-Learning-Spaces-Eco-Classroom-Toolkit/main/Videos/outdoor-science-lesson.mp4',
+        },
+        {
+          title: 'A two-tray runoff demonstration',
+          url: 'https://raw.githubusercontent.com/WUM-AdvisoryServices/Green-Learning-Spaces-Eco-Classroom-Toolkit/main/Videos/runoff-classroom-demonstration.mp4',
+        },
+      ],
+    },
     relatedResources: [
       {
         title: 'Eco-Classroom Concept Note & Pedagogical Rationale',
@@ -176,6 +194,20 @@ export const projectsData: Project[] = [
       'Field-ready Community WASH Mobilization Protocol and pictorial guide',
       'Draft partnership agreement framework for local government alignment'
     ],
+    githubUrl: 'https://github.com/WUM-AdvisoryServices/Community-Led-Eco-Literacy-WASH-Awareness-Toolkit',
+    trainingVideos: {
+      transcriptUrl: 'https://github.com/WUM-AdvisoryServices/Community-Led-Eco-Literacy-WASH-Awareness-Toolkit/blob/main/Videos/README.md',
+      clips: [
+        {
+          title: 'Household water awareness and referral',
+          url: 'https://raw.githubusercontent.com/WUM-AdvisoryServices/Community-Led-Eco-Literacy-WASH-Awareness-Toolkit/main/Videos/household-water-awareness.mp4',
+        },
+        {
+          title: 'A student-led WASH club in action',
+          url: 'https://raw.githubusercontent.com/WUM-AdvisoryServices/Community-Led-Eco-Literacy-WASH-Awareness-Toolkit/main/Videos/student-wash-club.mp4',
+        },
+      ],
+    },
     relatedResources: [
       {
         title: 'WASH Community Mobilization Strategy',
